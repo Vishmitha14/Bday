@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️ – A Journey Through Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c0415a;
+    --rose-light: #e8a0b0;
+    --rose-pale: #fdf0f3;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --deep: #1a0a10;
+    --cream: #fdf8f5;
+    --text: #2d1a22;
+    --muted: #8a6070;
+    --section-gap: 120px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 40px;
+    background: rgba(253,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,65,90,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem; color: var(--rose);
+  }
+  .nav-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+    background: linear-gradient(160deg, #1a0a10 0%, #3b0e20 50%, #1a0a10 100%);
+  }
+
+  .hero-photo-placeholder {
+    width: 260px; height: 320px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: linear-gradient(135deg, #3b1a26, #5a2535);
+    border: 3px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; margin-bottom: 40px;
+    overflow: hidden; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 12px rgba(201,168,76,0.08);
+    animation: float 5s ease-in-out infinite;
+  }
+  .hero-photo-placeholder img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .photo-label {
+    position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+    font-size: 0.65rem; color: var(--gold-light); letter-spacing: 0.2em;
+    text-transform: uppercase; white-space: nowrap;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .hero-tagline {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    color: var(--gold-light);
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    animation: fadeUp 1.2s ease both;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 0.06em;
+    text-align: center;
+    animation: fadeUp 1.4s ease both;
+  }
+  .hero-date {
+    font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rose-light); margin-top: 12px;
+    animation: fadeUp 1.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex; gap: 0; margin-top: 60px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px; overflow: hidden;
+    animation: fadeUp 1.8s ease both;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    padding: 24px 36px; text-align: center;
+    border-right: 1px solid rgba(201,168,76,0.2);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+  }
+  .stat-card:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--gold-light);
+    display: block; font-weight: 300;
+  }
+  .stat-label {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 32px;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    animation: bounce 2s ease-in-out infinite;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-hint::after {
+    content: '↓'; font-size: 1.2rem;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ===== SECTION WRAPPER ===== */
+  section {
+    padding: var(--section-gap) 40px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--rose-light), transparent);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic;
+    color: var(--muted); margin-bottom: 40px;
+    max-width: 560px; line-height: 1.7;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rose), var(--gold), var(--rose));
+  }
+  .tl-item {
+    position: relative; margin-bottom: 48px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute; left: -47px; top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--rose);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--rose);
+  }
+  .tl-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600;
+    color: var(--rose); margin-bottom: 6px;
+  }
+  .tl-content {
+    font-size: 0.95rem; color: var(--muted); line-height: 1.7;
+  }
+  .tl-content strong { color: var(--text); }
+
+  /* ===== PHOTO GRID ===== */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px; margin-top: 32px;
+  }
+  .photo-slot {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #f5e8ec, #fdf0f3);
+    border: 2px dashed var(--rose-light);
+    border-radius: 8px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.3s;
+    position: relative; overflow: hidden;
+    font-size: 0.75rem; color: var(--muted);
+    gap: 8px;
+  }
+  .photo-slot:hover {
+    border-color: var(--rose);
+    background: #fde8ed;
+    transform: scale(1.02);
+  }
+  .photo-slot input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  }
+  .photo-slot img {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute; inset: 0;
+  }
+  .photo-slot-icon { font-size: 1.6rem; }
+  .photo-slot-text { font-size: 0.65rem; letter-spacing: 0.05em; text-align: center; padding: 0 8px; }
+
+  /* ===== ROYAL ENFIELD SECTION ===== */
+  #bike {
+    background: linear-gradient(160deg, #0e0a06 0%, #1c1008 100%);
+    max-width: none;
+    padding: var(--section-gap) 0;
+  }
+  #bike .inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 40px;
+  }
+  #bike .section-label { color: var(--gold); }
+  #bike .section-title { color: #fff; }
+  #bike .section-quote { color: rgba(255,255,255,0.5); }
+  #bike .photo-slot {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(201,168,76,0.3);
+    color: rgba(255,255,255,0.4);
+  }
+  #bike .photo-slot:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  /* ===== LOVE STORY ===== */
+  .love-chapters {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    margin-top: 40px;
+  }
+  .chapter-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px;
+    border: 1px solid rgba(192,65,90,0.12);
+    box-shadow: 0 4px 40px rgba(192,65,90,0.06);
+    position: relative; overflow: hidden;
+  }
+  .chapter-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(to right, var(--rose), var(--gold));
+  }
+  .chapter-date {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 12px;
+  }
+  .chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; margin-bottom: 12px;
+  }
+  .chapter-desc {
+    font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 24px;
+  }
+  .chapter-quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem; color: var(--rose);
+    border-left: 2px solid var(--rose-light);
+    padding-left: 16px;
+    line-height: 1.5;
+  }
+  .chapter-photos {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px;
+  }
+  .chapter-photos .photo-slot { aspect-ratio: 4/3; }
+
+  /* ===== LETTER SECTION ===== */
+  #letter {
+    background: linear-gradient(135deg, #fdf0f3 0%, #fff8f0 100%);
+    max-width: none;
+    padding: var(--section-gap) 0;
+  }
+  #letter .inner {
+    max-width: 720px; margin: 0 auto; padding: 0 40px;
+    text-align: center;
+  }
+  .letter-body {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    line-height: 2; color: var(--text);
+    background: #fff;
+    border-radius: 20px;
+    padding: 52px 48px;
+    box-shadow: 0 8px 60px rgba(192,65,90,0.1);
+    border: 1px solid rgba(192,65,90,0.12);
+    margin-top: 32px;
+    position: relative;
+  }
+  .letter-body::before {
+    content: '❤️';
+    position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+    font-size: 2.5rem;
+  }
+  .letter-body p { margin-bottom: 20px; }
+  .letter-body .sign { color: var(--rose); font-size: 1.6rem; margin-top: 32px; }
+
+  /* You can add your letter here */
+  .letter-editable {
+    outline: none;
+    min-height: 100px;
+  }
+
+  /* ===== REASONS I LOVE YOU ===== */
+  .reasons-grid {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px;
+  }
+  .reason-card {
+    background: #fff;
+    border: 1px solid rgba(192,65,90,0.15);
+    border-radius: 100px;
+    padding: 12px 22px;
+    font-size: 0.88rem; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 2px 12px rgba(192,65,90,0.06);
+    transition: all 0.3s;
+  }
+  .reason-card:hover {
+    background: var(--rose); color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(192,65,90,0.25);
+  }
+  .reason-emoji { font-size: 1rem; }
+
+  /* ===== MEMORIES SECTION ===== */
+  .memory-tabs {
+    display: flex; gap: 0; margin-bottom: 32px;
+    border-bottom: 2px solid rgba(192,65,90,0.12);
+    flex-wrap: wrap;
+  }
+  .memory-tab {
+    padding: 12px 24px; cursor: pointer;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 2px solid transparent;
+    margin-bottom: -2px; transition: all 0.3s;
+    background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .memory-tab.active { color: var(--rose); border-bottom-color: var(--rose); }
+  .memory-tab:hover { color: var(--rose); }
+  .memory-panel { display: none; }
+  .memory-panel.active { display: block; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--deep);
+    text-align: center;
+    padding: 80px 40px;
+    position: relative; overflow: hidden;
+  }
+  .footer-hearts {
+    position: absolute; inset: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .footer-hearts span {
+    position: absolute; font-size: 1.5rem; opacity: 0;
+    animation: floatHeart 6s ease-in-out infinite;
+  }
+  @keyframes floatHeart {
+    0% { opacity: 0; transform: translateY(0) scale(0.5); }
+    20% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-200px) scale(1.2); }
+  }
+  .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: #fff; font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .footer-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem; color: var(--gold-light);
+    margin-bottom: 40px;
+  }
+  .counter-row {
+    display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+  }
+  .counter-item { text-align: center; }
+  .counter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; color: var(--rose-light);
+    display: block;
+  }
+  .counter-lbl {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-top: 4px;
+  }
+  .footer-msg {
+    margin-top: 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ===== UTILITY ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose-light), transparent);
+    margin: 20px 0;
+  }
+  .full-width {
+    max-width: none !important;
+  }
+
+  @media (max-width: 700px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .love-chapters { grid-template-columns: 1fr; }
+    .stats-bar { flex-direction: column; }
+    .stat-card { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.2); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Happy Birthday ❤️</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#bike">Royal Enfield</a></li>
+    <li><a href="#love">Love Story</a></li>
+    <li><a href="#memories">Memories</a></li>
+    <li><a href="#letter">Letter</a></li>
+    <li><a href="#reasons">Why I Love You</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div style="position:relative; text-align:center;">
+    <div class="hero-photo-placeholder" id="heroPhotoWrap">
+      <span id="heroEmoji">🎂</span>
+      <input type="file" accept="image/*" onchange="loadHeroPhoto(event)" title="Click to add his photo">
+      <div class="photo-label">Add his photo here ↑</div>
+    </div>
+  </div>
+
+  <p class="hero-tagline">"Every moment has a story. Every memory has a heartbeat."</p>
+  <h1 class="hero-name" id="heroName">[ His Name ]</h1>
+  <p class="hero-date">Born 7 June 2003 · Celebrating 2026</p>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <span class="stat-num" id="statDays">8,762</span>
+      <div class="stat-label">Days of Life</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="statHours">210,288</span>
+      <div class="stat-label">Hours</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="statMins">12,617,280</span>
+      <div class="stat-label">Minutes</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="statSecs">757,036,800</span>
+      <div class="stat-label">Seconds</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll to explore</div>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-label">Chapter One</div>
+  <h2 class="section-title">His Life Journey</h2>
+  <p class="section-quote">"These years shaped the person I fell in love with."</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2003</div>
+      <div class="tl-content"><strong>Born 7 June 2003</strong><br>The beginning of an amazing journey. The world got a little brighter.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2004–2007</div>
+      <div class="tl-content"><strong>Tiny Steps & First Words</strong><br>First steps, first words, family celebrations — the cutest little chapter.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2008–2010</div>
+      <div class="tl-content"><strong>School Days Begin</strong><br>New friends, childhood adventures, the world opening up wide.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2011–2016</div>
+      <div class="tl-content"><strong>School & Sports</strong><br>Annual days, achievements, friendships, family trips — growing into someone wonderful.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2017–2020</div>
+      <div class="tl-content"><strong>Teenage Years</strong><br>Dreams, passions, firsts — the person he was becoming was extraordinary.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2021–2023</div>
+      <div class="tl-content"><strong>College Life</strong><br>Independence, the Royal Enfield, new horizons — fully himself.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2024–Now</div>
+      <div class="tl-content"><strong>Our Story ❤️</strong><br>April 8, 2024 — a conversation that changed everything. The best chapter yet.</div>
+    </div>
+  </div>
+
+  <!-- Childhood Photos -->
+  <h3 style="margin-top:60px; font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; margin-bottom:8px;">Childhood Gallery</h3>
+  <p style="color:var(--muted); font-size:0.9rem; margin-bottom:4px;">Click any slot to add a photo</p>
+  <div class="photo-grid" id="childhoodGrid"></div>
+</section>
+
+<!-- ROYAL ENFIELD SECTION -->
+<div id="bike">
+  <div class="inner">
+    <div class="section-label">The Rider</div>
+    <h2 class="section-title" style="color:#fff;">His Royal Enfield</h2>
+    <p class="section-quote">"Some people chase destinations. You made every journey beautiful."</p>
+    <div class="photo-grid" id="bikeGrid"></div>
+  </div>
+</div>
+
+<!-- LOVE STORY -->
+<section id="love">
+  <div class="section-label">Our Story</div>
+  <h2 class="section-title">Where It All Began</h2>
+  <p class="section-quote">"What started as a conversation became my favorite chapter."</p>
+
+  <div class="love-chapters">
+    <div class="chapter-card">
+      <div class="chapter-date">8 April 2024</div>
+      <h3 class="chapter-title">First Conversation 💌</h3>
+      <p class="chapter-desc">A simple message. A simple reply. Neither of us knew that day would change everything. This is where our story quietly began.</p>
+      <div class="chapter-quote">"A simple conversation that changed everything."</div>
+      <div class="chapter-photos" id="chap1Photos"></div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-date">29 April 2024</div>
+      <h3 class="chapter-title">Love Bloomed ❤️</h3>
+      <p class="chapter-desc">Official beginning of us. Every love note, every confession, every moment from here on in — ours. Forever.</p>
+      <div class="chapter-quote">"What started as a conversation became my favorite chapter."</div>
+      <div class="chapter-photos" id="chap2Photos"></div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-date">First Movie Together 🎬</div>
+      <h3 class="chapter-title">Our First Movie</h3>
+      <p class="chapter-desc">The movie didn't matter. You were right beside me and that made every scene unforgettable. Add the movie name and photos below.</p>
+      <div class="chapter-quote">"Our first movie wasn't special because of the screen. It was special because I watched it beside you."</div>
+      <div class="chapter-photos" id="chap3Photos"></div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-date">Coimbatore Temple Visit 🛕</div>
+      <h3 class="chapter-title">First Temple Visit</h3>
+      <p class="chapter-desc">Standing together before God, praying side by side — that felt like a blessing for our story. Coimbatore memories, always in my heart.</p>
+      <div class="chapter-quote">"Standing together before God felt like a blessing for our story."</div>
+      <div class="chapter-photos" id="chap4Photos"></div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-date">Anniversary 🍰</div>
+      <h3 class="chapter-title">Anniversary Celebration</h3>
+      <p class="chapter-desc">Cake, laughter, and us. Near Tiruchengode, every moment was golden. One cake, two hearts, countless memories.</p>
+      <div class="chapter-quote">"One cake. Two hearts. Countless memories."</div>
+      <div class="chapter-photos" id="chap5Photos"></div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-date">4–7 Dec 2024</div>
+      <h3 class="chapter-title">Trichy Trip 🚆</h3>
+      <p class="chapter-desc">Three days of exploring, eating, laughing, and making memories that will last a lifetime. Day by day, hand in hand.</p>
+      <div class="chapter-quote">"Three days. A thousand memories."</div>
+      <div class="chapter-photos" id="chap6Photos"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORY WALL -->
+<section id="memories">
+  <div class="section-label">Memory Wall</div>
+  <h2 class="section-title">Every Beautiful Moment</h2>
+  <p class="section-quote">"A collection of all the moments that made us."</p>
+
+  <div class="memory-tabs">
+    <button class="memory-tab active" onclick="switchTab(this,'mem-childhood')">Childhood</button>
+    <button class="memory-tab" onclick="switchTab(this,'mem-school')">School Life</button>
+    <button class="memory-tab" onclick="switchTab(this,'mem-college')">College</button>
+    <button class="memory-tab" onclick="switchTab(this,'mem-family')">Family</button>
+    <button class="memory-tab" onclick="switchTab(this,'mem-friends')">Friends</button>
+    <button class="memory-tab" onclick="switchTab(this,'mem-couple')">Our Story</button>
+  </div>
+
+  <div class="memory-panel active" id="mem-childhood">
+    <div class="photo-grid" id="memChildhoodGrid"></div>
+  </div>
+  <div class="memory-panel" id="mem-school">
+    <div class="photo-grid" id="memSchoolGrid"></div>
+  </div>
+  <div class="memory-panel" id="mem-college">
+    <div class="photo-grid" id="memCollegeGrid"></div>
+  </div>
+  <div class="memory-panel" id="mem-family">
+    <div class="photo-grid" id="memFamilyGrid"></div>
+  </div>
+  <div class="memory-panel" id="mem-friends">
+    <div class="photo-grid" id="memFriendsGrid"></div>
+  </div>
+  <div class="memory-panel" id="mem-couple">
+    <div class="photo-grid" id="memCoupleGrid"></div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<div id="letter">
+  <div class="inner">
+    <div class="section-label">From My Heart</div>
+    <h2 class="section-title" style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.5rem); font-weight:300;">A Letter To You</h2>
+    <div class="letter-body">
+      <p contenteditable="true" class="letter-editable">Dear Love,</p>
+      <p contenteditable="true" class="letter-editable">From our first conversation on April 8th to every laugh, every journey, every prayer, and every memory we created together — you've become my favorite part of life.</p>
+      <p contenteditable="true" class="letter-editable">Thank you for every smile, every ride, every moment of understanding, and every dream we've built together.</p>
+      <p contenteditable="true" class="letter-editable">Happy Birthday, My Love. May this year bring everything you deserve and more.</p>
+      <div class="sign">Love Always ❤️</div>
+    </div>
+    <p style="margin-top:16px; font-size:0.75rem; color:var(--muted); letter-spacing:0.05em;">✏️ Click anywhere in the letter to edit your message</p>
+  </div>
+</div>
+
+<!-- REASONS I LOVE YOU -->
+<section id="reasons">
+  <div class="section-label">From the Heart</div>
+  <h2 class="section-title">Reasons I Love You</h2>
+  <p class="section-quote">"A hundred reasons. A thousand more I haven't written yet."</p>
+
+  <div class="reasons-grid" id="reasonsGrid"></div>
+
+  <div style="margin-top:32px; display:flex; gap:12px; align-items:center;">
+    <input id="reasonInput" type="text" placeholder="Add your own reason..." 
+      style="padding:12px 20px; border:1px solid rgba(192,65,90,0.3); border-radius:100px; font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; flex:1; max-width:360px; color:var(--text); background:#fff;">
+    <button onclick="addReason()" 
+      style="padding:12px 28px; background:var(--rose); color:#fff; border:none; border-radius:100px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.85rem; transition:all 0.3s;">
+      + Add
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-hearts" id="hearts"></div>
+  <h2 class="footer-title">Happy Birthday</h2>
+  <p class="footer-sub">My Favorite Person ❤️</p>
+
+  <div class="counter-row">
+    <div class="counter-item">
+      <span class="counter-num" id="daysTogther">—</span>
+      <div class="counter-lbl">Days Together</div>
+    </div>
+    <div class="counter-item">
+      <span class="counter-num" id="hoursTogther">—</span>
+      <div class="counter-lbl">Hours Together</div>
+    </div>
+    <div class="counter-item">
+      <span class="counter-num">∞</span>
+      <div class="counter-lbl">Memories Created</div>
+    </div>
+    <div class="counter-item">
+      <span class="counter-num">∞</span>
+      <div class="counter-lbl">Reasons I Love You</div>
+    </div>
+  </div>
+
+  <div class="footer-msg">
+    "You are not just a chapter in my life. You are my favorite story."
+  </div>
+</footer>
+
+<script>
+// ===== HERO NAME (editable) =====
+document.getElementById('heroName').addEventListener('click', function() {
+  this.contentEditable = true;
+  this.focus();
+});
+document.getElementById('heroName').addEventListener('blur', function() {
+  this.contentEditable = false;
+  if (!this.textContent.trim()) this.textContent = '[ His Name ]';
+});
+
+// ===== HERO PHOTO =====
+function loadHeroPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const wrap = document.getElementById('heroPhotoWrap');
+  wrap.innerHTML = `<img src="${url}" alt="Hero photo">`;
+  wrap.style.border = '3px solid rgba(201,168,76,0.6)';
+}
+
+// ===== STATS (calculated to June 7, 2026) =====
+const birthday = new Date('2003-06-07');
+const celebrationDate = new Date('2026-06-07');
+const diffMs = celebrationDate - birthday;
+const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+const totalHours = totalDays * 24;
+const totalMins = totalHours * 60;
+const totalSecs = totalMins * 60;
+document.getElementById('statDays').textContent = totalDays.toLocaleString();
+document.getElementById('statHours').textContent = totalHours.toLocaleString();
+document.getElementById('statMins').textContent = totalMins.toLocaleString();
+document.getElementById('statSecs').textContent = totalSecs.toLocaleString();
+
+// Together since April 8, 2024
+const togetherSince = new Date('2024-04-08');
+const todayDate = new Date('2026-05-31');
+const togetherMs = todayDate - togetherSince;
+const togetherDays = Math.floor(togetherMs / (1000*60*60*24));
+const togetherHours = togetherDays * 24;
+document.getElementById('daysTogther').textContent = togetherDays.toLocaleString();
+document.getElementById('hoursTogther').textContent = togetherHours.toLocaleString();
+
+// ===== PHOTO SLOT FACTORY =====
+function makePhotoSlots(containerId, count, emoji, label) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  for (let i = 0; i < count; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot';
+    slot.innerHTML = `
+      <span class="photo-slot-icon">${emoji}</span>
+      <span class="photo-slot-text">${label}</span>
+      <input type="file" accept="image/*" onchange="loadPhoto(event, this.parentElement)">
+    `;
+    grid.appendChild(slot);
+  }
+}
+function loadPhoto(e, slot) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const oldInput = slot.querySelector('input');
+  slot.innerHTML = `<img src="${url}" alt="Memory">`;
+  // Keep ability to re-click and change photo
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.style.cssText = 'position:absolute;inset:0;opacity:0;cursor:pointer;';
+  inp.onchange = (ev) => loadPhoto(ev, slot);
+  slot.appendChild(inp);
+}
+
+// Chapter photos (2 slots each)
+function makeChapterPhotos(id) {
+  const grid = document.getElementById(id);
+  if (!grid) return;
+  for (let i = 0; i < 2; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot';
+    slot.style.aspectRatio = '4/3';
+    slot.innerHTML = `<span class="photo-slot-icon">📸</span><span class="photo-slot-text">Add photo</span><input type="file" accept="image/*" onchange="loadPhoto(event, this.parentElement)">`;
+    grid.appendChild(slot);
+  }
+}
+
+// Build all grids
+makePhotoSlots('childhoodGrid', 12, '👶', 'Add childhood photo');
+makePhotoSlots('bikeGrid', 8, '🏍️', 'Add bike photo');
+makeChapterPhotos('chap1Photos');
+makeChapterPhotos('chap2Photos');
+makeChapterPhotos('chap3Photos');
+makeChapterPhotos('chap4Photos');
+makeChapterPhotos('chap5Photos');
+makeChapterPhotos('chap6Photos');
+makePhotoSlots('memChildhoodGrid', 10, '📸', 'Add photo');
+makePhotoSlots('memSchoolGrid', 10, '📸', 'Add photo');
+makePhotoSlots('memCollegeGrid', 10, '📸', 'Add photo');
+makePhotoSlots('memFamilyGrid', 10, '📸', 'Add photo');
+makePhotoSlots('memFriendsGrid', 10, '📸', 'Add photo');
+makePhotoSlots('memCoupleGrid', 10, '📸', 'Add photo');
+
+// ===== MEMORY TABS =====
+function switchTab(btn, panelId) {
+  document.querySelectorAll('.memory-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.memory-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ===== REASONS =====
+const defaultReasons = [
+  '😊 Your smile','🕊️ Your patience','💖 Your caring nature','🛡️ Your loyalty',
+  '🌟 Your ambition','🤗 Your hugs','💫 Your kindness','🏍️ Your adventurous spirit',
+  '🌙 The way you protect me','☀️ How you make ordinary days special',
+  '📞 The way you call just to check on me','💬 Our late night conversations',
+  '🎵 The songs you share','🙏 Your faith','🌹 How you make me feel seen',
+  '🤝 Your honesty','🚀 Your dreams','🌊 Your calm in chaos',
+  '✨ The little things you do','❤️ Simply being you'
+];
+const reasonsGrid = document.getElementById('reasonsGrid');
+defaultReasons.forEach(r => addReasonCard(r));
+
+function addReasonCard(text) {
+  const card = document.createElement('div');
+  card.className = 'reason-card';
+  card.textContent = text;
+  reasonsGrid.appendChild(card);
+}
+function addReason() {
+  const input = document.getElementById('reasonInput');
+  const val = input.value.trim();
+  if (val) { addReasonCard(val); input.value = ''; }
+}
+document.getElementById('reasonInput').addEventListener('keydown', e => { if (e.key === 'Enter') addReason(); });
+
+// ===== FLOATING HEARTS IN FOOTER =====
+const heartsContainer = document.getElementById('hearts');
+for (let i = 0; i < 20; i++) {
+  const s = document.createElement('span');
+  s.textContent = '❤️';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.bottom = '0';
+  s.style.animationDelay = Math.random() * 6 + 's';
+  s.style.animationDuration = (4 + Math.random() * 4) + 's';
+  s.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+  heartsContainer.appendChild(s);
+}
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section, #bike').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(40px)';
+  el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
